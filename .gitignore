@@ -17,3 +17,4 @@ ASIP_Sample_Workspace/
 *.csv
 !sample_demo_export_TS3364.csv
 evidence/
+.planning/config.json

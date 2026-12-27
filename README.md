@@ -2,7 +2,19 @@
 
 Impact X · Atria Institute of Technology · ProjeX TS3362–TS3365
 
-Review permitted public substitute recordings for one target species per batch. Predictions come from CSV or a synthetic demonstration. No model runs here. The private repository is [shouryasingh2311/asip](https://github.com/shouryasingh2311/asip). [Open the live workstation](https://asip-sound-review-workflow.vercel.app).
+[Launch the live demo](https://asip-sound-review-workflow.vercel.app) · [GitHub repository](https://github.com/shouryasingh2311/ASIP-Species_By_Sound) · [ProjeX guide](PROJEX_SUBMISSION_GUIDE.md) · [Sample CSV](sample_demo_export_TS3364.csv)
+
+ASIP helps reviewers listen to wildlife recordings, inspect a spectrogram and confirm, correct or flag a prediction as uncertain. Each batch covers one target species. Audio stays on the reviewer’s device. The app reads simulated BirdNET predictions from CSV and runs no classifier.
+
+## What has been verified
+
+| ProjeX task | Production evidence |
+| --- | --- |
+| TS3363 · Playback | All three synthetic clips played and rendered spectrograms in Chrome. |
+| TS3364 · Decisions | The sample CSV contains one decision of each kind, with 22 ordered fields and no flagged leaks. |
+| TS3365 · Retrieval | Supabase returned all three reviews after browser storage was cleared and the page reloaded. |
+
+The permitted 20–30 clip batch is still pending. Exclude synthetic rows and automated test timings from Task 4 accuracy and reviewer-speed estimates.
 
 ## Four-step evaluator walkthrough
 
@@ -17,21 +29,30 @@ Keep the workspace outside Git. Review the usage permissions and redact all meta
 
 Load Smriti’s `TS3361_Updated_Provenance_and_Readiness_Manifest_Smriti.csv` as Manifest and optionally `Task3_BirdNET_Predictions_Matched.csv` as Predictions. Use one row per clip ID. The prediction CSV overrides matching prediction fields. See [aliases](src/lib/csvUtils.js). Resolve skipped rows and missing files before assessment. Audio alone creates unavailable, excluded references. A manifest defaults to Checked if status is missing, so confirm all reference statuses with the curator. Uncertain and Unavailable references are excluded.
 
-Use Standard mode for reviewer one. To revise a row, reopen the same session, mode and reviewer with the same input files and select the clip. For Task 4, reviewer two uses the same session ID with a different pseudonym and Blind Re-Label. Pick 10% or 20% with at least three clips. The subset is evenly spaced by sorted ID. Keep predictions hidden. Export after completion and join on session and clip. Keep reviewers separate until both finish. Blind mode is a UI aid. Use separate browser profiles and avoid opening prior exports.
+## Standard and blind review
+
+Use Standard mode for reviewer one. To revise a row, reopen the same session, mode and reviewer with the same input files and select the clip.
+
+For Task 4, reviewer two uses the same session ID with a different pseudonym and Blind Re-Label. Pick 10% or 20% with at least three clips. The subset is evenly spaced by sorted ID. Keep predictions hidden. Export after completion and join on session and clip. Keep reviewers separate until both finish. Blind mode is a UI aid. Use separate browser profiles and avoid opening prior exports.
 
 ## Privacy and storage
 
 Use only clip IDs and acoustic observations. Never include recording places, coordinates, paths or filenames in any value. The importer drops disallowed headers, including substring matches, with narrow exceptions for the required source_platform and simulated_flag names. The scanner checks notes and other text for coordinate patterns and sensitive terms. Valid timestamps and numeric confidence are typed separately. Review all free text manually because place names cannot be reliably inferred. Reference values stay masked during review. CSV and JSON include them for analysis.
 
-The supplied prototype RLS permits public select, insert and update. Anyone with the public client key can read or change these rows directly. Use only non-sensitive redacted records. The private source repository does not restrict database access. Browser storage retains records under `asip_review_records_v1`. Offline writes retry on reconnect, refresh, opening Records or saving again. Wait for sync before clearing storage.
+The supplied prototype RLS permits public select, insert and update. Anyone with the public client key can read or change these rows directly. Use only non-sensitive redacted records. Repository visibility does not restrict database access. Browser storage retains records under `asip_review_records_v1`. Offline writes retry on reconnect, refresh, opening Records or saving again. Wait for sync before clearing storage.
 
 ## Development and verification
 
-Use Node 22.12+ or 24 and Chrome.
+Use Node 22.12+ or 24 and Chrome. Run the following commands from the repository root.
 
 ```sh
 npm install
 npm run dev
+```
+
+Open the local URL printed by Vite. In a second terminal, run the checks below. The browser test overwrites the sample CSV and screenshots, so preserve submission evidence before rerunning it.
+
+```sh
 npm test
 npm run build
 npm run test:browser
@@ -68,4 +89,3 @@ Deploy as Vite on Vercel with the same two variables, build command `npm run bui
 | substitute_flag | Substitute or demo declaration |
 | created_at | Creation timestamp |
 | updated_at | Last revision timestamp |
-
