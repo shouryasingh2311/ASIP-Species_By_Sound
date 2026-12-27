@@ -2,7 +2,7 @@
 
 Impact X · Atria Institute of Technology · ProjeX TS3362–TS3365
 
-[Launch the live demo](https://asip-sound-review-workflow.vercel.app) · [GitHub repository](https://github.com/shouryasingh2311/ASIP-Species_By_Sound) · [ProjeX guide](PROJEX_SUBMISSION_GUIDE.md) · [Sample CSV](sample_demo_export_TS3364.csv)
+[Launch the live demo](https://asip-sound-review-workflow.vercel.app) · public repository [shouryasingh2311/ASIP-Species_By_Sound](https://github.com/shouryasingh2311/ASIP-Species_By_Sound) · [ProjeX guide](PROJEX_SUBMISSION_GUIDE.md) · [Sample CSV](sample_demo_export_TS3364.csv)
 
 ASIP helps reviewers listen to wildlife recordings, inspect a spectrogram and confirm, correct or flag a prediction as uncertain. Each batch covers one target species. Audio stays on the reviewer’s device. The app reads simulated BirdNET predictions from CSV and runs no classifier.
 
@@ -39,7 +39,7 @@ For Task 4, reviewer two uses the same session ID with a different pseudonym and
 
 Use only clip IDs and acoustic observations. Never include recording places, coordinates, paths or filenames in any value. The importer drops disallowed headers, including substring matches, with narrow exceptions for the required source_platform and simulated_flag names. The scanner checks notes and other text for coordinate patterns and sensitive terms. Valid timestamps and numeric confidence are typed separately. Review all free text manually because place names cannot be reliably inferred. Reference values stay masked during review. CSV and JSON include them for analysis.
 
-The supplied prototype RLS permits public select, insert and update. Anyone with the public client key can read or change these rows directly. Use only non-sensitive redacted records. Repository visibility does not restrict database access. Browser storage retains records under `asip_review_records_v1`. Offline writes retry on reconnect, refresh, opening Records or saving again. Wait for sync before clearing storage.
+The supplied prototype RLS permits public select, insert and update. Anyone with the public client key can read or change these rows directly. Use only non-sensitive redacted records. The public repository contains the app code. Supabase policies control access to review records. Browser storage retains records under `asip_review_records_v1`. Offline writes retry on reconnect, refresh, opening Records or saving again. Wait for sync before clearing storage.
 
 ## Development and verification
 
