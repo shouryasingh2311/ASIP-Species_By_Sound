@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { cached, sync } from "./lib/supabaseClient";
-const demo = () => [];
+import { demo } from "./lib/demoGenerator";
 import HeaderBar from "./components/HeaderBar";
 import SessionIntake from "./components/SessionIntake";
-
-const ViewerPlaceholder = () => <section>Playback unavailable in this comparison.</section>;
+import ClipSidebar from "./components/ClipSidebar";
+import SpectrogramViewer from "./components/SpectrogramViewer";
 import PredictionCard from "./components/PredictionCard";
 import DecisionPanel from "./components/DecisionPanel";
 import RecordsDrawer from "./components/RecordsDrawer";
@@ -124,8 +124,18 @@ export default function App() {
             <p>Space · Play &nbsp; R · Restart &nbsp; L · Loop</p>
           </div>
           <div className="desk">
+            <ClipSidebar
+              clips={clips}
+              done={done}
+              index={index}
+              jump={(i) => !busy && I(i)}
+            />
             <div className="space-y-4 min-w-0">
-              <ViewerPlaceholder />
+              <SpectrogramViewer
+                key={clip.clip_id}
+                clip={clip}
+                blocked={drawer}
+              />
               <PredictionCard clip={clip} hide={session.hide} />
             </div>
             <DecisionPanel
