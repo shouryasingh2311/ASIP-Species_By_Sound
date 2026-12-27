@@ -1,0 +1,11 @@
+.git
+.env*
+.planning
+evidence
+scripts
+supabase
+*.md
+*.csv
+audio
+ASIP_Sample_Workspace
+**/*.{wav,mp3,flac,m4a,ogg,aac,opus,webm,aiff}
