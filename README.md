@@ -2,7 +2,7 @@
 
 Impact X · Atria Institute of Technology · ProjeX TS3362–TS3365
 
-Review permitted public substitute recordings for one target species per batch. Predictions come from CSV or a synthetic demonstration. No model runs here. The private repository is [shouryasingh2311/asip](https://github.com/shouryasingh2311/asip). Production URL pending Vercel authentication.
+Review permitted public substitute recordings for one target species per batch. Predictions come from CSV or a synthetic demonstration. No model runs here. The private repository is [shouryasingh2311/asip](https://github.com/shouryasingh2311/asip). [Open the live workstation](https://asip-sound-review-workflow.vercel.app).
 
 ## Four-step evaluator walkthrough
 
@@ -68,3 +68,4 @@ Deploy as Vite on Vercel with the same two variables, build command `npm run bui
 | substitute_flag | Substitute or demo declaration |
 | created_at | Creation timestamp |
 | updated_at | Last revision timestamp |
+

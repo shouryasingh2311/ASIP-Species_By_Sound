@@ -351,3 +351,8 @@ th {
 .plot small {
   white-space: nowrap;
 }
+
+/* Keep browser-provided file labels out of the intake UI. */
+input[type="file"][hidden] {
+  display: none !important;
+}

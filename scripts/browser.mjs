@@ -27,6 +27,7 @@ try {
     page.screenshot({ path: "evidence/" + id + ".png", fullPage: true });
   assert.equal((await page.goto(url)).status(), 200);
   await page.getByLabel("Session ID").fill(session);
+  assert.equal(await page.locator('input[type=file]:visible').count(), 0);
   if (live) await page.getByText("Cloud Synced: Supabase").waitFor();
   await page.getByText(/Launch Synthetic/).click();
   for (let i = 1; i <= 3; i++) {
@@ -95,3 +96,4 @@ try {
   await browser.close();
   server?.httpServer.close();
 }
+
