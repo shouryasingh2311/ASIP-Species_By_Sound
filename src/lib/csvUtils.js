@@ -76,6 +76,12 @@ export function parseCSV(text, predictions = false) {
       r.predicted_confidence = n >= 0 && n <= 1 ? +n.toFixed(4) : null;
     }
     if (!predictions) {
+      // This prohibition in the handoff describes a rule, not a recording.
+      // Normalize just that clause, then scan the entire row including any suffix.
+      r.handling_limits = r.handling_limits.replace(
+        /\bno raw audio or place details in ProjeX\/GitHub\b/gi,
+        "no raw audio or recording details in ProjeX/GitHub",
+      );
       r.reference_label_status =
         ["Checked", "Uncertain", "Unavailable"].find(
           (x) => norm(x) === norm(r.reference_label_status),

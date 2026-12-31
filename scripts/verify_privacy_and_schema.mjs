@@ -55,3 +55,32 @@ assert(!columns.some(forbidden));
 console.log(
   "PASS privacy, filename filtering, GPS rejection, SQL and exact CSV schema",
 );
+
+// A prohibition in handling guidance isn't a recording detail.
+const guidance =
+  "Local audio only; attribute recordist; CC terms apply; no raw audio or place details in ProjeX/GitHub";
+const batch = parseCSV(
+  [
+    "Clip ID,Handling Limits,Reference Label",
+    ...Array.from(
+      { length: 25 },
+      (_, i) =>
+        "CLIP_" + String(i + 1).padStart(3, "0") + "," + guidance + ",Bird",
+    ),
+  ].join("\n"),
+);
+assert.equal(batch.rows.size, 25);
+assert.deepEqual(batch.stripped, []);
+assert.equal(batch.rejected, 0);
+assert.match(batch.rows.get("CLIP_001").handling_limits, /attribute recordist/);
+for (const value of [
+  guidance + " near village",
+  "site A",
+  "12.3456",
+  "place details: example",
+]) {
+  assert.equal(parseCSV("id,handling\nCLIP_001," + value).rejected, 1);
+}
+assert.equal(parseCSV("id,species\nCLIP_001," + guidance).rejected, 1);
+assert(!auditExport([{ ...row, reviewer_notes: guidance }]).ok);
+console.log("PASS handling guidance, sensitive suffixes and field isolation");

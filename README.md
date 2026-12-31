@@ -14,7 +14,26 @@ ASIP helps reviewers listen to wildlife recordings, inspect a spectrogram and co
 | TS3364 · Decisions | The sample CSV contains one decision of each kind, with 22 ordered fields and no flagged leaks. |
 | TS3365 · Retrieval | Supabase returned all three reviews after browser storage was cleared and the page reloaded. |
 
-The permitted 20–30 clip batch is still pending. Exclude synthetic rows and automated test timings from Task 4 accuracy and reviewer-speed estimates.
+## TS3365 real-sample verification · 31 December 2026
+
+The permitted batch contained 25 audio files, 25 manifest rows and 25 local acoustic-only BirdNET predictions. Chrome verified playback and nonblank spectrograms for CLIP_001, CLIP_012 and CLIP_024.
+
+The deployed importer rejected all 25 original rows because it flagged the word “place” in a handling prohibition. Production passed with a local copy that reworded only that clause. The patched build accepted the unmodified manifest with no skips or warnings. The regression suite checks that sensitive suffixes and other fields still trigger rejection.
+
+Production saved one automated Uncertain record for CLIP_001, retrieved it from Supabase after local storage was cleared, and exported 22 ordered fields with zero detected leaks. The proof and CSV stay outside Git. Exclude session `TS3365_E2E_VERIFY` and reviewer `R_QA` from Task 4, even when the source clip is evaluation-eligible. Human review of the full batch is separate.
+
+### Repeat the real-sample check
+
+Keep the permitted inputs in the sibling `../ASIP_Sample_Workspace/` folder with `audio/`, the original Task 2 manifest and matched predictions. Use Chrome. From the repository root run `npm run build`, then `npx vite preview --port 4183 --strictPort`. In another PowerShell terminal run the following.
+
+```powershell
+$env:REVIEW_URL = "http://localhost:4183/"
+node scripts/verify_real_samples.mjs
+```
+
+The default check only reads inputs and tests playback. For a cloud-enabled build, `--save-qa` upserts the single QA row and saves `TS3365_post_reload_proof.png` and `TS3365_export_check.csv` in the sibling folder. The optional `--compat` flag requires a separate `TS3365_compat_manifest.csv` and verifies that only the handling prohibition was reworded. Omit it when testing the fix.
+
+Exclude synthetic rows and automated test timings from Task 4 accuracy and reviewer-speed estimates.
 
 ## Four-step evaluator walkthrough
 
